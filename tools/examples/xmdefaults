@@ -44,10 +44,9 @@ cpu = vmid  # set based on vmid (mod number of CPUs)
 # Number of network interfaces. Default is 1.
 #nics=1
 
-# List of MAC addresses for the network interfaces.
-# If there aren't enough addresses for all the interfaces
-# the rest get random MACs.
-#mac = [ "aa:00:00:00:00:11" ]
+# Optionally define mac and/or bridge for the network interfaces.
+# Random MACs are assigned if not given.
+#vif = [ 'mac=aa:00:00:00:00:11, bridge=nbe-br' ]
 
 #----------------------------------------------------------------------------
 # Define the disk devices you want the domain to have access to, and
