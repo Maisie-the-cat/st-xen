@@ -59,16 +59,32 @@ HYPERVISOR_set_trap_table(
 
 static inline int
 HYPERVISOR_mmu_update(
-    mmu_update_t *req, int count, int *success_count)
+    mmu_update_t *req, int count, int *success_count, domid_t domid)
 {
     int ret;
 
     __asm__ __volatile__ (
-        TRAP_INSTR
+        "movq %5, %%r10;" TRAP_INSTR
         : "=a" (ret)
 	: "0" ((unsigned long)__HYPERVISOR_mmu_update), "D" (req), "S" ((long)count),
-	  "d" (success_count)
-	: __syscall_clobber );
+	  "d" (success_count), "g" ((unsigned long)domid)
+	: __syscall_clobber, "r10" );
+
+    return ret;
+}
+
+static inline int
+HYPERVISOR_mmuext_op(
+    struct mmuext_op *op, int count, int *success_count, domid_t domid)
+{
+    int ret;
+
+    __asm__ __volatile__ (
+        "movq %5, %%r10;" TRAP_INSTR
+        : "=a" (ret)
+        : "0" (__HYPERVISOR_mmuext_op), "D" (op), "S" ((long)count), 
+          "d" (success_count), "g" ((unsigned long)domid)
+        : __syscall_clobber, "r10" );
 
     return ret;
 }
@@ -223,7 +239,8 @@ HYPERVISOR_set_timer_op(
     __asm__ __volatile__ (
         TRAP_INSTR
         : "=a" (ret)
-	: "0" ((unsigned long)__HYPERVISOR_set_timer_op), "D" (timeout)
+	: "0" ((unsigned long)__HYPERVISOR_set_timer_op),
+	  "D" (timeout)
 	: __syscall_clobber );
 
     return ret;
@@ -284,7 +301,8 @@ HYPERVISOR_update_descriptor(
     __asm__ __volatile__ (
         TRAP_INSTR
         : "=a" (ret)
-	: "0" ((unsigned long)__HYPERVISOR_update_descriptor), "D" (ma), "S" (word)
+	: "0" ((unsigned long)__HYPERVISOR_update_descriptor), "D" (ma),
+	  "S" (word)
 	: __syscall_clobber );
 
     return ret;
