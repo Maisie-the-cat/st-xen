@@ -26,7 +26,7 @@ if vmid == 0:
 image = "../../../install/boot/xenolinux.gz"
 ramdisk = ""
 #ramdisk = "/boot/initrd.gz"
-builder_fn='xc.linux_build' # this is a linux domain
+builder_fn='linux' # this is a linux domain
 
 # STEP 2. The initial memory allocation (in megabytes) for the new domain.
 mem_size = 64
