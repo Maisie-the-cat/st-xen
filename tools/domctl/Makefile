@@ -3,3 +3,4 @@ default:
 
 clean:
 	ant clean
+	rm -f domctl.jar
