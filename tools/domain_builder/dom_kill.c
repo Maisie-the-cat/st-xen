@@ -21,7 +21,7 @@ static int do_kill_domain(int dom_id, int force)
     dom0_op_t dop;
     int cmd_fd;
 
-    dop.cmd = DOM0_KILLDOMAIN;
+    dop.cmd = DOM0_DESTROYDOMAIN;
     dop.u.killdomain.domain = dom_id;
     dop.u.killdomain.force  = force;
 
