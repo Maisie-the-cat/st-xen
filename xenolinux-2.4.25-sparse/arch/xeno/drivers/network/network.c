@@ -415,7 +415,7 @@ static void network_interrupt(int irq, void *unused, struct pt_regs *ptregs)
 }
 
 
-int network_close(struct net_device *dev)
+static int network_close(struct net_device *dev)
 {
     struct net_private *np = dev->priv;
     netop_t netop;
