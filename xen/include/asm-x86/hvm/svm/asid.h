@@ -22,15 +22,13 @@
 #include <xen/config.h>
 #include <asm/types.h>
 #include <asm/hvm/hvm.h>
+#include <asm/hvm/asid.h>
 #include <asm/hvm/support.h>
 #include <asm/hvm/svm/svm.h>
 #include <asm/hvm/svm/vmcb.h>
 #include <asm/percpu.h>
 
 void svm_asid_init(struct cpuinfo_x86 *c);
-void svm_asid_init_vcpu(struct vcpu *v);
-void svm_asid_inv_asid(struct vcpu *v);
-void svm_asid_inc_generation(void);
 
 static inline void svm_asid_g_invlpg(struct vcpu *v, unsigned long g_vaddr)
 {
@@ -43,7 +41,7 @@ static inline void svm_asid_g_invlpg(struct vcpu *v, unsigned long g_vaddr)
 #endif
 
     /* Safe fallback. Take a new ASID. */
-    svm_asid_inv_asid(v);
+    hvm_asid_invalidate_asid(v);
 }
 
 #endif /* __ASM_X86_HVM_SVM_ASID_H__ */
