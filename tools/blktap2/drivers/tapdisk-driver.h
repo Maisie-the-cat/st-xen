@@ -47,7 +47,7 @@ struct td_driver_handle {
 	td_disk_info_t               info;
 
 	void                        *data;
-	struct tap_disk             *ops;
+	const struct tap_disk       *ops;
 
 	struct list_head             next;
 };
