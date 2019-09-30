@@ -35,6 +35,14 @@ const char *__init hypervisor_probe(void)
     if ( ops )
         return ops->name;
 
+    /*
+     * Detection of Hyper-V must come after Xen to avoid false positive due
+     * to viridian support
+     */
+    ops = hyperv_probe();
+    if ( ops )
+        return ops->name;
+
     return NULL;
 }
 
